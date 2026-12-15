@@ -21,7 +21,7 @@ class SnackViewModel(private val repository: SnackRepository) : ViewModel() {
 
     val totalPrice: StateFlow<Double> =
         repository.allSnackOrders
-            .map { orders -> orders.sumOf { it.value } / 100.0 }
+            .map { orders -> orders.sumOf { it.value.toLong() } / 100.0 }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.0)
 
     fun saveSnackOrder(

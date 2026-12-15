@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
+import kotlin.math.roundToInt
 
 class SnackViewModel(private val repository: SnackRepository) : ViewModel() {
     val snackOrders: StateFlow<List<SnackOrder>> =
@@ -32,7 +33,7 @@ class SnackViewModel(private val repository: SnackRepository) : ViewModel() {
         repository.saveSnackOrder(
             SnackOrder(
                 store = store,
-                value = (value * 100).toInt(),
+                value = (value * 100).roundToInt(),
                 date = date.toString(),
                 paymentModel = paymentModel.toString(),
             ),

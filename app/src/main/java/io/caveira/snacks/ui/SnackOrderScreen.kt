@@ -49,8 +49,9 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -172,7 +173,7 @@ private fun AddSnackForm(onSave: (String, Double, LocalDateTime, PaymentModel) -
             OutlinedTextField(
                 value =
                     selectedDate?.let {
-                        "%02d/%02d/%04d".format(it.day, it.monthNumber, it.year)
+                        "%02d/%02d/%04d".format(it.day, it.month.number, it.year)
                     } ?: "",
                 onValueChange = {},
                 label = { Text("Date") },
